@@ -11,7 +11,7 @@ from google import genai
 
 from retrieve import search
 
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")  # check AI Studio for the current free model
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")  # set GEMINI_MODEL to override; check AI Studio for current names
 
 PROMPT = """You answer questions about the EU AI Act (Regulation (EU) 2024/1689).
 Use ONLY the excerpts below. After each claim, cite the article in brackets, e.g. [Article 5].
