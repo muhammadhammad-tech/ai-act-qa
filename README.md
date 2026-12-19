@@ -33,7 +33,18 @@ By question type (hits in the top 5):
 
 ### Answers
 
-_Fill in after `python src/evaluate.py --answers`:_ _/30 correct, _/30 partial, _/30 wrong.
+Hybrid retrieval + Gemini (gemini-3.5-flash-lite), graded by Gemini against the reference answers:
+
+| Correct | Partial | Wrong |
+| --- | --- | --- |
+| **24/30** | 6/30 | **0/30** |
+
+- All 3 unanswerable questions were answered "Not found", so the assistant did not invent rules.
+- The 6 partial answers (q03, q13, q19, q21, q22, q23) mostly left out a condition or an exception, the
+  part of legal text that matters most in practice.
+- To check by hand: q24 ("I use a chatbot at home…") was judged correct although retrieval did not return
+  Article 2. Either the answer came from another chunk, or the model used its own knowledge despite the
+  instruction to answer only from the excerpts. `results/answers.csv` shows which.
 
 ## What I learned
 
@@ -56,6 +67,9 @@ _Fill in after `python src/evaluate.py --answers`:_ _/30 correct, _/30 partial, 
 - **Everyday wording still failed with every method (0/2).** The answers sit in long articles (Article 2 has
   12 paragraphs, Article 5 lists 8 bans), so the 250-word chunk that holds the answer is dominated by other
   topics. The next fix to test is splitting by paragraph instead of by word count.
+
+- **Zero wrong answers, but 6 incomplete ones.** For legal text, "partly right" is the real risk:
+  a missing exception can change the answer.
 
 **Next steps with real company data:** test with questions collected from real users, add the annexes as
 their own documents, and track the answer score on every change, like a unit test for quality.
