@@ -1,0 +1,8 @@
+retriever,id,question,expected,retrieved
+bm25,q07,Must people be told when they are talking to an AI system such as a chatbot?,Article 50,Article 10; Article 14; Article 25; Article 15; Article 58
+bm25,q11,When does the AI Act generally start to apply?,Article 113,Article 96; Article 25; Article 8; Article 2; Article 43
+bm25,q12,From when do the bans on prohibited practices apply?,Article 113,Article 96; Article 5; Article 4
+bm25,q13,When do the rules for high-risk systems under Article 6(1) start to apply?,Article 113,Article 6; Article 1; Article 53; Article 2; Article 74
+bm25,q19,Where can someone complain if they think the AI Act has been broken?,Article 85,Article 97; Article 23; Article 25; Article 3
+bm25,q23,Can my employer use AI to read how employees feel during work?,Article 5,Article 50; Article 14; Article 10; Article 3; Article 38
+bm25,q24,I use an AI chatbot at home for fun. Do I have obligations under this law?,Article 2,Article 74; Article 53; Article 55; Article 8; Article 13

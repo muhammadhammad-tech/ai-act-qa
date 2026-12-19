@@ -1,0 +1,7 @@
+retriever,type,hit@5,questions
+bm25,date,0.25,4
+bm25,fact,0.833,6
+bm25,list,1.0,3
+bm25,number,1.0,6
+bm25,paraphrase,0.0,2
+bm25,yes/no,0.833,6

@@ -1,0 +1,4 @@
+data/*.pdf
+data/vectors.npy
+__pycache__/
+.env
