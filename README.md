@@ -14,20 +14,22 @@ on 30 test questions, each checked against the regulation's text.
 
 | Retriever | Correct article in top 5 | MRR |
 | --- | --- | --- |
-| Keyword (BM25) | **74%** (20/27) | 0.54 |
-| Embedding (bge-small) | _run on laptop_ | _ |
-| Hybrid (both) | _run on laptop_ | _ |
+| Keyword (BM25) | 74% (20/27) | 0.54 |
+| Embedding (bge-small) | 67% (18/27) | 0.55 |
+| **Hybrid (both)** | **74% (20/27)** | **0.65** |
 
-Keyword search by question type:
+MRR (mean reciprocal rank) rewards putting the right article near the top: 1.0 = always first.
 
-| Type | Hits |
-| --- | --- |
-| Numbers (fines, thresholds, deadlines) | 6/6 |
-| Lists | 3/3 |
-| Facts | 5/6 |
-| Yes/no | 5/6 |
-| Dates ("when does … apply?") | 1/4 |
-| Everyday wording ("can my employer read how employees feel?") | 0/2 |
+By question type (hits in the top 5):
+
+| Type | Keyword | Embedding | Hybrid |
+| --- | --- | --- | --- |
+| Numbers (fines, thresholds, deadlines) | 6/6 | 5/6 | 5/6 |
+| Lists | 3/3 | 3/3 | 3/3 |
+| Facts | 5/6 | 5/6 | 5/6 |
+| Yes/no | 5/6 | 3/6 | 5/6 |
+| Dates ("when does … apply?") | 1/4 | 2/4 | 2/4 |
+| Everyday wording ("can my employer read how employees feel?") | 0/2 | 0/2 | 0/2 |
 
 ### Answers
 
@@ -47,7 +49,13 @@ _Fill in after `python src/evaluate.py --answers`:_ _/30 correct, _/30 partial, 
   ("Article 49"). The PDF also turns the compute threshold 10^25 into "1025", so an answer can be
   confidently wrong even with the right article.
 
-_Add one bullet after the laptop run: did embeddings fix the everyday-wording and date questions, and did hybrid beat both?_
+- **Embeddings alone were worse than keywords (67% vs 74%)**, mostly on yes/no questions, where exact legal
+  terms like "military" or "open-source" matter more than meaning.
+- **Hybrid did not find more articles, but it ranked them higher** (MRR 0.54 → 0.65). That matters because
+  the language model reads the top chunks first.
+- **Everyday wording still failed with every method (0/2).** The answers sit in long articles (Article 2 has
+  12 paragraphs, Article 5 lists 8 bans), so the 250-word chunk that holds the answer is dominated by other
+  topics. The next fix to test is splitting by paragraph instead of by word count.
 
 **Next steps with real company data:** test with questions collected from real users, add the annexes as
 their own documents, and track the answer score on every change, like a unit test for quality.
