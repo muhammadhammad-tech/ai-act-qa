@@ -79,20 +79,20 @@ ANSWER: {ans}"""
 
 def eval_answers(questions: list[dict], method: str = "hybrid") -> None:
     from google import genai
-    from answer import MODEL, answer
+    from answer import answer, generate
 
     client = genai.Client()
     rows, score = [], {"CORRECT": 0, "PARTIAL": 0, "WRONG": 0}
     for q in questions:
         out = answer(q["question"], method, K)
-        verdict = client.models.generate_content(
-            model=MODEL, contents=JUDGE.format(q=q["question"], ref=q["gold_answer"], ans=out["answer"])
-        ).text.strip().upper().split()[0].strip(".")
+        verdict = generate(client, JUDGE.format(q=q["question"], ref=q["gold_answer"], ans=out["answer"]))
+        verdict = (verdict.upper().split() or ["WRONG"])[0].strip(".*")
         verdict = verdict if verdict in score else "WRONG"
         score[verdict] += 1
         rows.append({"id": q["id"], "type": q["type"], "question": q["question"], "verdict": verdict,
                      "answer": out["answer"], "gold": q["gold_answer"]})
-        time.sleep(4)  # stay inside the free-tier rate limit
+        print(f"  {q['id']}: {verdict}")
+        time.sleep(9)  # 2 calls per question; the free tier allows 15 calls per minute
     n = len(questions)
     print({k: f"{v}/{n}" for k, v in score.items()})
     write_csv(RESULTS / "answers.csv", rows)
